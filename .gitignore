@@ -1,0 +1,36 @@
+# Build artifacts
+build/
+bin/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+*.out
+
+# Generated files
+*.html
+!docs/*.html
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Test outputs
+test_results/
+coverage/
+
+# Local config
+.env
+.env.local
