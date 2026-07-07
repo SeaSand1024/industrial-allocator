@@ -27,9 +27,23 @@ bin/
 *.bak
 *~
 
+# Debug test files (experimental)
+tests/debug_*.c
+tests/loop_test.c
+tests/progressive_test.c
+tests/accumulate_test.c
+tests/size_loop.c
+tests/size_class.c
+tests/size_class_test.c
+tests/size_probe.c
+
 # Test outputs
 test_results/
 coverage/
+
+# Benchmark outputs
+benchmark_output.txt
+benchmark_charts/
 
 # Local config
 .env

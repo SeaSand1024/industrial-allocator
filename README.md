@@ -130,13 +130,43 @@ allocator_shutdown();
 
 ## 性能基准
 
-典型测试结果 (Intel i7, 3.5GHz):
+### 运行基准测试
 
-| 测试 | 操作数 | 吞吐量 | 对比 glibc |
-|------|--------|--------|----------|
-| 64B 分配/释放 | 100K | ~5M ops/sec | 0.8-1.2x |
-| 随机大小 | 100K | ~3M ops/sec | 0.9-1.1x |
-| 多线程 | 4线程×100K | ~12M ops/sec | 1.0-1.3x |
+```bash
+# 快速测试 (200K ops, 4 threads)
+make benchmark
+
+# 完整测试 (1M ops, 8 threads)
+make bench-full
+
+# 包含可视化的完整流程
+make bench-visualize
+```
+
+### 可视化工具
+
+基准测试输出会自动解析并生成图表：
+
+```bash
+python3 benchmarks/visualize_benchmark.py benchmark_output.txt
+```
+
+生成的图表：
+- `slab_performance.png` - Slab分配器吞吐量对比
+- `multithreaded_scaling.png` - 多线程扩展性
+- `working_set.png` - 工作集行为
+- `latency_comparison.png` - 平均延迟对比
+
+### 典型测试结果 (darwin/arm64)
+
+> 注: 当前为开发版本，未经最终优化
+
+| 测试 | 工业分配器 | glibc | 状态 |
+|------|----------|-------|------|
+| 单线程 alloc-free对 (64B) | ~1.3M ops/s | ~1.9G ops/s | 优化中 |
+| 顺序分配 (64B) | ~13K ops/s | ~24M ops/s | Slab bug修复中 |
+| 多线程 4×100K | ~200M ops/s | ~935M ops/s | 锁优化中 |
+| 工作集100 | ~5.6K ops/s | ~30M ops/s | 优化中 |
 
 ## 与 CSAPP 的对应
 
